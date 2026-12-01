@@ -13,7 +13,7 @@ assert.ok(html.includes('function choose(i)')&&html.includes('function advance()
 assert.ok(html.includes('function showHint()')&&html.includes('function showHelp()'),'Optional clue and glossary support are required.');
 assert.ok(html.includes('state.solved.push(state.scene)')&&html.includes('localStorage.setItem(KEY'),'Puzzle completion and local saving are required.');
 assert.ok(html.includes('for(let i=order.length-1;i>0;i--)')&&html.includes('Math.random()*(i+1)'),'Answer positions must be shuffled per scene.');
-assert.ok(html.includes('data-answer="'+i+'"'),'Responses must be fixed selectable choices.');
+assert.ok(html.includes('data-answer="')&&html.includes('class="jpanswer"'),'Responses must be fixed selectable Japanese choices.');
 assert.ok(html.includes('lang="ja"'),'Japanese answer content must be marked as Japanese.');
 assert.ok(html.includes('if(state.solved.includes(state.scene))'),'Saved solved scenes must restore their completion state.');
 assert.ok(html.includes('if(selectedMeaning)')===false,'The old inline response-translation behavior must not return.');
