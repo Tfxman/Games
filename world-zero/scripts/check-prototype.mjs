@@ -15,6 +15,11 @@ assert.ok(html.includes('state.solved.push(state.scene)')&&html.includes('localS
 assert.ok(html.includes('for(let i=order.length-1;i>0;i--)')&&html.includes('Math.random()*(i+1)'),'Answer positions must be shuffled per scene.');
 assert.ok(html.includes('data-answer="')&&html.includes('class="jpanswer"'),'Responses must be fixed selectable Japanese choices.');
 assert.ok(html.includes('lang="ja"'),'Japanese answer content must be marked as Japanese.');
+assert.ok(html.includes('narrativeTranslations[state.scene].story')&&html.includes('narrativeTranslations[state.scene].success'),'Player narration must show its English translation.');
+assert.equal((html.match(/\"story\":/g)||[]).length,11,'Every scene must have a player-narration translation.');
+assert.equal((html.match(/\"success\":/g)||[]).length,11,'Every scene success narration must have an English translation.');
+assert.ok(html.includes('class=\"translation\" lang=\"en\"'),'Narration translations must be clearly marked as English.');
+assert.ok(html.includes("esc(s.line)+'</div><div class=\"task\">"),'NPC dialogue must remain untranslated in the scene display.');
 assert.ok(html.includes('if(state.solved.includes(state.scene))'),'Saved solved scenes must restore their completion state.');
 assert.ok(html.includes('if(selectedMeaning)')===false,'The old inline response-translation behavior must not return.');
 assert.ok(!html.includes('fetch(')&&!html.includes('XMLHttpRequest'),'The game must not make network requests.');
