@@ -1,53 +1,39 @@
-# WORLD ZERO: The Other Tongue
+# WORLD ZERO — ことばの森
 
-A browser-based, isekai-inspired fantasy RPG where Japanese is learned through story, roleplay, and meaningful choices.
+A rebuilt, Japanese-first browser RPG. Learn by reading the scene, noticing details, solving environmental mysteries, and choosing a response from fixed Japanese options.
 
-## Current build
+## New foundation
 
-**Offline, single-player branching campaign.** The game is a self-contained browser experience hosted on GitHub Pages. It does not use AI, an API key, a backend, or network requests during play.
+The previous game implementation has been replaced with a smaller, purpose-built story engine. The new campaign begins in Japanese immediately. English is kept out of the main story and answer list; players can open a small glossary or request a clue when they need support.
 
-Implemented:
-- Character creation with five classes, six attributes, and 27-point buy
-- Class-specific moves, spells, and unlockable techniques
-- Deterministic combat with fixed damage, resource costs, defense, healing, wards, poison, and stun
-- Attribute challenges: the relevant ability modifier is compared directly with a fixed difficulty; no dice or random checks
-- Level progression with HP, mana, and stamina increases
-- Three campaign chapters, watchtower/ferry/sealed-shrine routes, persistent relationships, hidden quests, failure states, and 14 authored endings
-- Fixed Japanese multiple-choice responses; each dialogue offers several accepted natural responses and several contextually incorrect distractors
-- Duolingo-inspired practice patterns: short contextual prompts, recognition choices, plausible distractors, repeated vocabulary exposure, and flashcard review. WORLD ZERO uses original phrases and content, not copied Duolingo lessons or assets
-- In-game flashcards with Japanese, kana reading, English meaning, example sentence, reveal, next/previous, and known/still-learning tracking
-- Japanese hover translations for supported interface and story phrases, with highlight and translation tooltip
-- Four adaptive immersion starting levels
-- Local campaign save, inventory, quests, map, journal, and character progression
+### Gameplay
+
+- **Japanese-first immersion:** scene descriptions, character dialogue, objectives, journal labels, feedback, and most interface text are Japanese.
+- **Duolingo-inspired fixed choices:** every interaction begins with selectable Japanese answers. No typing, AI, or open-ended text evaluation is required.
+- **Meaning after thinking:** answer explanations are shown after a choice, not beside the options.
+- **Puzzle-led story:** investigate physical evidence, compare witness statements, infer a trail, read environmental clues, and solve sequence/order puzzles.
+- **Choices with context:** plausible distractors are grammatical or meaningful phrases, but do not fit the immediate situation.
+- **Optional support:** hints and a compact glossary are available without turning the story into an English walkthrough.
+- **Progression:** earn XP, build a response streak, collect clues, and move through three chapters and an ending.
+- **Local saves:** progress is stored in the current browser on the current device.
 
 ## Play
 
 https://tfxman.github.io/Games/world-zero/
 
-Open the page in a modern browser. No installation, account, AI service, or API key is required. Progress saves in that browser's local storage; another browser/device will have a separate save.
+The rebuilt version is currently being prepared on a separate GitHub branch. The public Pages link will continue to show the current published version until the rebuild is merged into `main` and Pages deploys it.
 
-## Challenge rules
+## Technical notes
 
-Modifier = `floor((score - 10) / 2)`.
+- One self-contained `index.html`; no build step.
+- No AI service, API key, server, or network requests during play.
+- Randomness is used only to shuffle answer positions, not to determine puzzle outcomes.
+- The campaign currently contains eleven authored scenes across three chapters.
+- Responses are curated for each scene; this is not a free-form Japanese grammar parser.
+- No speech recognition, audio pronunciation scoring, or multiplayer yet.
 
-| Difficulty | Required modifier |
-|---|---:|
-| Easy | -1 |
-| Standard | 0 |
-| Hard | +1 |
-| Very hard | +2 |
+## Project files
 
-The relevant modifier is compared directly with the threshold. Higher ability modifiers make the associated challenge easier. There are no dice rolls. Combat damage is fixed by the move and encounter.
-
-## Limitations
-
-This is a solo browser prototype, not a multiplayer service. Dialogue responses are authored and curated per scene rather than evaluated by an open-ended grammar parser. The flashcard deck covers vocabulary in the current campaign build and should grow with new scenes. Hover translations cover the supported interface and authored phrase library; expanding complete bilingual coverage is ongoing. There is no speech recognition, pronunciation assessment, live listening assessment, cloud save, or online multiplayer.
-
-## Project structure
-
-- `index.html` — complete offline browser game
-- `docs/GAME_DESIGN_SPEC.md` — product and system specification
-- `docs/GAME_RULES.md` — deterministic rules
-- `docs/DEVELOPMENT_ROADMAP.md` — development roadmap
-- `database/schema.sql` — unused initial database schema draft
-- `scripts/check-prototype.mjs` — UI, JavaScript, and rules checks
+- `index.html` — rebuilt game
+- `scripts/check-prototype.mjs` — checks campaign structure, offline behavior, save restoration, answer shuffling, and JavaScript syntax
+- `docs/` — legacy design notes being revised to match this rebuild
